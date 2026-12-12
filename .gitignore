@@ -1,0 +1,5 @@
+# Local machine / project-specific sensitive configuration
+config.md
+desktop.ini
+__pycache__/
+*.pyc

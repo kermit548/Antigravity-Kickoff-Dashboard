@@ -1,7 +1,7 @@
 # Antigravity Kickoff Dashboard（每日開工儀表板）
 
 > 一句「每日開工」，透過 Google Antigravity 串接官方 **Gmail**、**Google Calendar** 外掛與 **Obsidian（MCPVault）**，自動盤點行程、未回郵件、等待卡點與跨日待辦，產出純離線單頁 HTML 儀表板與 Obsidian 每日摘要。
-
+* 原靈感來源：[Threads `@jbside.life`「開工儀表板」工作流](https://www.threads.com/@jbside.life/post/DgZfmsXkm_b)
 ---
 
 ## 核心理念與解決痛點
@@ -41,8 +41,9 @@ K07-daily-kickoff-dashboard/
 ├── config.example.md         # 本機設定檔範本（複製為 config.md 後填入個人設定）
 ├── .gitignore                # 預設忽略 config.md，防止機敏設定誤上傳
 ├── README.md                 # 本說明文件
-├── future.md                 # 未來改善路線圖（4 階段效率框架導入進度）
-├── implementation_plan_*.md  # 系統設計與設定外抽實作紀錄
+├── docs/
+│   ├── future.md             # 未來改善路線圖（4 階段效率框架導入進度）
+│   └── implementation_plan_*.md  # 各階段系統設計與實作紀錄
 └── scripts/
     └── render_dashboard.py   # 單頁離線 HTML 渲染器與本機同步 HTTP 服務
 ```
@@ -54,6 +55,7 @@ K07-daily-kickoff-dashboard/
 1. **Google Antigravity 外掛**：
    * 自 Marketplace 安裝並登入官方 **Gmail** 與 **Google Calendar** 外掛。
 2. **Obsidian（MCPVault）**：
+   * 若先前曾安裝過 [Antigravity 懶人包-科米擴增版](https://github.com/kermit548/antigravity-lazy-pack) 即包含在內。
    * 設定 `%USERPROFILE%\.gemini\config\mcp_config.json` 連接 `obsidian` MCP。
    * 建議於 Vault 根目錄建立四個標準資料夾：
      * `00-Dashboard/`：每日 `YYYY-MM-DD-開工摘要.md` 與 `kickoff-dashboard.html`
@@ -84,7 +86,7 @@ K07-daily-kickoff-dashboard/
 在 Antigravity 對話中輸入：
 * `每日開工` 或 `開工儀表板`
 
-> 觸發詞刻意與程式碼專案的 `開工`（`antigravity-workflow`）分離，避免兩者衝突。
+> 觸發詞刻意與 [Antigravity 懶人包-科米擴增版](https://github.com/kermit548/antigravity-lazy-pack) 的 `05-workflow` 啟動關鍵詞 `開工` 分離，避免兩者衝突。
 
 ---
 
@@ -95,10 +97,3 @@ K07-daily-kickoff-dashboard/
 3. **本機同步服務安全邊界**：`render_dashboard.py --serve` 僅綁定 `127.0.0.1:8765`，CORS 僅放行本機來源與雙擊 `file:///` 之 `Origin: null`，其餘跨來源請求一律回傳 `403`。
 4. **跨日防漏與同日合併**：行事曆自動回溯 `T-3d` 避免進行中的多日活動被截斷；Obsidian 自動比對近 3 份前日摘要防止未結案項目靜默消失；同日多次重跑會保留當日上午已勾選的 `[x]` 項目，維持昨日完成率分母準確性。
 5. **CLI TLS 快取自動處置**：若 Windows 環境首次呼叫裸指令出現 `SEC_E_UNTRUSTED_ROOT`，`SKILL.md` 環境檢查流程會引導改以官方外掛 `.cmd` 腳本完成執行檔快取，不更動系統憑證。
-
----
-
-## 參考來源
-
-* [【AI應用】透過 Antigravity 官方外掛打造每日開工面板（Vocus）](https://vocus.cc/article/6b166c95fd89780001db48fe)
-* 原靈感來源：Threads `@jbside.life`「開工儀表板」工作流

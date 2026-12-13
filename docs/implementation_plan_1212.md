@@ -1,17 +1,17 @@
-# K07-daily-kickoff-dashboard `config.md` 設定外抽與雙版本統一實作計畫（修訂版）
+# K07-daily-kickoff-dashboard `config.md` 設定外抽實作計畫（修訂版）
 
 ## Goal Description
 
-將本機專案版 `.agents/skills/K07-daily-kickoff-dashboard/SKILL.md` 與收藏版 `K07-daily-kickoff-dashboard/SKILL.md` 完全統一為單一規格，並把所有個人／機器／專案專屬設定抽離至技能根目錄的 `config.md`：
+將本機專案版 `.agents/skills/K07-daily-kickoff-dashboard/SKILL.md` 所有個人／機器／專案專屬設定抽離至技能根目錄的 `config.md`：
 1. **預設零硬編碼**：`SKILL.md` 不預設排除任何 Gmail 標籤或分類，亦不寫死特定日曆 ID、個人帳號或特定數位分身名稱。
 2. **環境檢查動態載入與引導**：執行「每日開工」前先檢查技能根目錄是否存在 `config.md`；存在則直接載入，不存在則於環境檢查階段互動詢問使用者並自動建立（含語氣校準分身標準提示）。
 3. **機敏防護**：於兩個技能根目錄建立 `.gitignore` 忽略 `config.md`，並附無敏感資訊之 `config.example.md` 作為範本；實際含個人設定的 `config.md` 僅存在於本機專案技能目錄。
 
 ---
 
-## 現有雙版本差異與修訂對照
+## 現有版本差異與修訂對照
 
-| 差異項目 | 修訂前 | 修訂後（雙版本 `SKILL.md` 100% 統一） |
+| 差異項目 | 修訂前 | 修訂後 |
 | :--- | :--- | :--- |
 | **行事曆清單與讀寫權限** | 本機寫死多個專屬日曆 ID；通用版無預設 | 全部改由 `config.md` 指定（缺失時於環境檢查列出日曆詢問建立） |
 | **Gmail 排除條件** | 舊版寫死特定排除標籤、分類與收件者條件 | `SKILL.md` **預設不排除任何標籤或分類**；所有排除條件全數由 `config.md`（`inbox_exclude`、`sent_exclude`）控制 |
@@ -39,12 +39,10 @@ flowchart TD
 
 ## Proposed Changes
 
-### 1. 統一雙版本 `SKILL.md`（100% 同構）
+### 1. 重新構建 `SKILL.md`
 
 #### [MODIFY] `<本機專案技能目錄>/SKILL.md`
-#### [MODIFY] `<技能收藏目錄>/SKILL.md`
 
-兩份 `SKILL.md` 同步改為完全一致內容：
 1. **YAML Frontmatter `description`**：將寫死排除項的描述改為 `Gmail（依 config.md 排除條件過濾）`。
 2. **環境檢查（執行前必查）**：
    * **項目 1（CLI 工具與連線狀態）**：維持 `gcalendar --version`、`gmail --version` 與 `SEC_E_UNTRUSTED_ROOT` 官方初始化腳本快取處置。
@@ -73,18 +71,16 @@ flowchart TD
 
 ### 2. 建立 `.gitignore`、`config.example.md` 與本機專屬 `config.md`
 
-#### [NEW] `.gitignore`（同步建立於兩個技能根目錄）
+#### [NEW] `.gitignore`
 * `<本機專案技能目錄>\.gitignore`
-* `<技能收藏目錄>\.gitignore`
 
 ```gitignore
 # Local machine / project-specific sensitive configuration
 config.md
 ```
 
-#### [NEW] `config.example.md`（同步建立於兩個技能根目錄，預設不含任何機敏資訊與排除條件）
+#### [NEW] `config.example.md`（預設不含任何機敏資訊與排除條件）
 * `<本機專案技能目錄>\config.example.md`
-* `<技能收藏目錄>\config.example.md`
 
 ```markdown
 # K07-daily-kickoff-dashboard 本機設定範本

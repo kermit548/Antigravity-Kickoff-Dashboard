@@ -1,5 +1,7 @@
 # Antigravity Kickoff Dashboard（每日開工儀表板）
 
+方格子介紹文：[【AI應用】透過 Antigravity 官方外掛打造每日開工面板](https://vocus.cc/article/6b166c95fd89780001db48fe)
+
 > 一句「每日開工」，透過 Google Antigravity 串接官方 **Gmail**、**Google Calendar** 外掛與 **Obsidian（MCPVault）**，自動盤點行程、未回郵件、等待卡點與跨日待辦，產出純離線單頁 HTML 儀表板與 Obsidian 每日摘要。
 * 原靈感來源：[Threads `@jbside.life`「開工儀表板」工作流](https://www.threads.com/@jbside.life/post/DgZfmsXkm_b)
 ---

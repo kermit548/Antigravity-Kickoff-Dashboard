@@ -90,7 +90,11 @@ gcalendar readonly events --cal <CALENDAR_ID> --start <START_RFC3339> --end <END
 5. 依 `config.md` 指定的 `persona_skill`（若為 `none` 則用一般商務禮貌語氣）為重要未回郵件擬定建議回覆大綱（若使用者要求建草稿，使用 `gmail mutate create-draft`），並整理成一鍵複製短訊。
 
 ### 步驟 5：產出 HTML 儀表板、Obsidian 每日摘要與獨立同步服務
-1. 將彙整 JSON 存於工作區或大腦 `scratch/` 目錄（如 `kickoff-YYYY-MM-DD.json`）。
+1. 將彙整 JSON 存於工作區或大腦 `scratch/` 目錄（如 `kickoff-YYYY-MM-DD.json`）。`tasks` 物件必須使用以下 4 個標準鍵名（勿使用 `p4_routine` 等未定義鍵名）：
+   * `p1_due_today`（P1 今日截止與急件）
+   * `p2_waiting_overdue`（P2 等待他人回覆與卡點）
+   * `p3_quick_3min`（P3 三分鐘可解急件）
+   * `p4_normal`（P4 常規待辦）
 2. 執行目前技能根目錄 `<SKILL_DIR>\scripts\render_dashboard.py` 輸出單頁離線 HTML 至 Obsidian Vault 的 `00-Dashboard/kickoff-dashboard.html`（省略 `--output` 時會自動解析 `%USERPROFILE%\.gemini\config\mcp_config.json` 內的 Obsidian Vault 路徑，相容直接路徑與 `npx` 參數格式，並自動讀取 `00-Dashboard/` 前一工作日摘要計算「昨日完成率」KPI）：
    ```powershell
    # 專案安裝路徑（或替換為全域路徑 %USERPROFILE%\.gemini\config\skills\K07-daily-kickoff-dashboard\scripts\render_dashboard.py）

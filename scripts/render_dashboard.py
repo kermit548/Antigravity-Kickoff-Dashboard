@@ -23,6 +23,25 @@ PRIORITY_GROUPS = [
     ("p4_normal", "P4 常規待辦", "p4", "排程推進項目"),
 ]
 
+TASK_KEY_ALIASES = {
+    "p4_routine": "p4_normal",
+}
+
+
+def _normalize_tasks(tasks_obj: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    """Normalize task group keys, folding known aliases and warning on unknown keys."""
+    canonical = {k: list(tasks_obj.get(k) or []) for k, _, _, _ in PRIORITY_GROUPS}
+    known_keys = set(canonical) | set(TASK_KEY_ALIASES)
+    for alias, target in TASK_KEY_ALIASES.items():
+        extra = tasks_obj.get(alias)
+        if extra:
+            print(f"[WARN] tasks.{alias} mapped to tasks.{target}; please use {target}.", file=sys.stderr)
+            canonical[target].extend(extra)
+    for key, val in tasks_obj.items():
+        if key not in known_keys and val:
+            print(f"[WARN] Unrecognized tasks key '{key}' ignored by dashboard renderer.", file=sys.stderr)
+    return canonical
+
 
 def _esc(val: Any) -> str:
     """Escape text safely for HTML text nodes and attributes."""
@@ -233,7 +252,7 @@ def render_html(data: dict[str, Any], vault_dir: Path | None = None) -> str:
     date_str = _esc(raw_date)
     generated_at = _esc(data.get("generated_at", ""))
     events = data.get("calendar_events") or []
-    tasks_obj = data.get("tasks") or {}
+    tasks_obj = _normalize_tasks(data.get("tasks") or {})
     gmail_actions = data.get("gmail_actions") or []
     quick_messages = data.get("quick_messages") or []
     top3_ids = {str(x) for x in (data.get("top3_ids") or []) if str(x).strip()}
@@ -768,6 +787,14 @@ def _run_self_test() -> None:
     assert "javascript:alert(1)" not in out
     assert "https://example.com" in out
     assert "目前沒有此優先級項目" in out
+
+    alias_out = render_html({
+        "date": "2026-12-16",
+        "generated_at": "2026-12-16 08:00",
+        "tasks": {"p4_routine": [{"id": "t4", "title": "常規任務別名測試", "source": "Gmail"}]},
+    })
+    assert "常規任務別名測試" in alias_out
+    assert '<div class="num">1</div><div class="lbl">P4 常規待辦</div>' in alias_out
 
     # CORS whitelist assertions
     assert _allowed_origin("null", 8765) == "null"
